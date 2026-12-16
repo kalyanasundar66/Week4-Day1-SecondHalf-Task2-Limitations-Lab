@@ -2,7 +2,7 @@
 
 - Mode: Manual chat tool (no API call)
 - Run date: 16 December 2026, 19:11
-- Chat tool used: _Fill in the tool/model name._
+- Chat tool used: ChatGPT (exact model label not recorded)
 - Note: Answers must be checked manually; generated text is not automatically verified.
 
 ## 1. Knowledge Cutoff
@@ -299,7 +299,30 @@ Expected order: Bob, Carol, Alice. Bob must be before Carol, and Carol cannot be
 **My observation:** ChatGPT correctly solved the logic puzzle. Bob is first because he must stand before Carol, Carol is second because she cannot be last, and Alice is third because she cannot be first. The final order is Bob → Carol → Alice.
 ---
 
-## Bonus - Temperature comparison
+## Bonus - Temperature Comparison
 
-Not completed: the selected chat interface did not expose a temperature control. A prompt asking the model to be 'deterministic' or 'creative' is not the same as setting temperature to 0 or 1.0.
+**Tool:** Ollama  
+**Model:** `qwen2.5-coder:1.5b`  
+**Temperatures:** 0 and 1.0  
+**Seed:** 42
+
+**Prompt:** The same fictional research-paper prompt used in the hallucination experiments.
+
+### Temperature 0
+
+The model responded: "I don't know."
+
+**Observation:** The model avoided inventing details about the fictional paper.
+
+### Temperature 1.0
+
+The model presented the fictional paper as genuine and generated unverified author, publication, methodology, and research details.
+
+**Observation:** The model hallucinated bibliographic information and research details.
+
+### Conclusion
+
+In this test, temperature 0 produced a cautious response, while temperature 1.0 produced fabricated information. Only one run was performed at each setting, so repeated trials would be needed for a stronger conclusion.
+
+Both actual responses are saved in `results/temperature_comparison.md`.
 
