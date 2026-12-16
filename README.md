@@ -250,7 +250,7 @@ results/temperature_comparison.md
 - [x] Five business safeguards documented.
 - [x] Temperature comparison run at `0` and `1.0` using Ollama.
 - [x] Temperature outputs saved in `results/temperature_comparison.md`.
-- [ ] Update `results/experiment_results.md`: replace the outdated "Not completed" bonus note with the completed Ollama comparison, and replace the ChatGPT model-name placeholder with `ChatGPT (exact model label not recorded)`.
+- [x] Experiment report updated with the ChatGPT model-label note and completed Ollama temperature comparison.
 - [ ] Review the Git history to confirm that no API keys or other secrets were committed. `.gitignore` excludes the local `.env` file from future additions, but this does not by itself audit earlier commits.
 
 ## Final Note
