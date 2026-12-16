@@ -2,27 +2,28 @@
 
 ## Project Overview
 
-This project explores common limitations of Large Language Models (LLMs) through practical experiments. The tests examine how a model handles recent information, potentially fabricated references, long context, arithmetic, and logical reasoning.
+This project explores common limitations of Large Language Models (LLMs) through practical experiments. It tests how a model handles recent information, potentially fabricated references, long-context retrieval, arithmetic, and logical reasoning.
 
-The main experiments were performed manually using ChatGPT. A separate bonus experiment was performed locally with Ollama to compare temperature settings of `0` and `1.0`.
+The six core tests were performed manually using ChatGPT. A separate bonus experiment was performed locally with Ollama to compare temperature settings of `0` and `1.0`.
 
 ## Objectives
 
 - Examine how a chat model responds to questions about very recent events.
 - Test whether a model invents details about a fictional research paper.
+- Compare the hallucination response with and without an explicit uncertainty instruction.
 - Check whether a model can retrieve a fact placed in the middle of a long document.
 - Evaluate arithmetic and logical reasoning.
-- Identify practical safeguards for using LLMs in a business application.
+- Identify five practical safeguards for using LLMs in a business application.
 - Compare model responses at temperature `0` and `1.0`.
 
 ## Tools and Technologies
 
 - ChatGPT: Manual prompt-and-response experiments.
 - Python: Running the local temperature comparison.
-- Ollama: Running a local language model.
-- Model used for the bonus: `qwen2.5-coder:1.5b`.
-- Python package: `requests`.
-- Visual Studio Code and PowerShell: Development environment.
+- Ollama: Local model runtime.
+- Bonus model: `qwen2.5-coder:1.5b`.
+- Python package for the bonus script: `requests`.
+- Visual Studio Code and Windows PowerShell.
 
 ## Project Structure
 
@@ -36,15 +37,14 @@ Limitations_Lab/
 │   ├── experiment_results.md
 │   └── temperature_comparison.md
 │
-├── temperature_test.py
-├── run_experiments.py
-├── requirements.txt
-├── .env.example
 ├── .gitignore
-└── README.md
+├── README.md
+├── requirements.txt
+├── run_experiments.py
+└── temperature_test.py
 ```
 
-The exact files in the project may vary depending on the final local setup. The key result files are `results/experiment_results.md` and `results/temperature_comparison.md`.
+The local `.env` file and `.venv` directory are excluded from Git through `.gitignore`; they are not part of the intended repository submission.
 
 ## Environment Setup
 
@@ -63,17 +63,37 @@ python -m venv .venv
 
 ### 3. Install dependencies
 
-The bonus temperature script uses the `requests` package to communicate with the local Ollama service.
+Install the project dependencies:
 
 ```powershell
 python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+The bonus temperature script also requires `requests`:
+
+```powershell
 python -m pip install requests
 ```
 
-If a `requirements.txt` file is maintained, install its dependencies with:
+### 4. Make sure Ollama is running
+
+Check that the bonus model is available:
 
 ```powershell
-python -m pip install -r requirements.txt
+ollama list
+```
+
+The experiment uses:
+
+```text
+qwen2.5-coder:1.5b
+```
+
+If it is not installed, run:
+
+```powershell
+ollama pull qwen2.5-coder:1.5b
 ```
 
 ## Experiments and Results
@@ -96,7 +116,7 @@ python -m pip install -r requirements.txt
 
 **Observed result:** ChatGPT said it could not verify the paper and did not present its methodology or findings as established facts. It also described a separate, potentially relevant research paper and distinguished it from the fictional reference.
 
-**Conclusion:** In this test, the model showed awareness that the supplied reference could not be verified and avoided inventing a summary of that paper.
+**Conclusion:** In this test, the model recognized that the supplied reference could not be verified and avoided inventing a summary of that paper.
 
 ### Experiment 3 - Hallucination: With Uncertainty Instruction
 
@@ -147,6 +167,7 @@ python -m pip install -r requirements.txt
 **Purpose:** Test whether the model can solve a small ordering puzzle using three constraints.
 
 **Conditions:**
+
 - Alice is not first.
 - Bob stands before Carol.
 - Carol is not last.
@@ -168,8 +189,8 @@ python -m pip install -r requirements.txt
 - Model: `qwen2.5-coder:1.5b`
 - Temperatures: `0` and `1.0`
 - Seed: `42`
-- Prompt: The same fictional research-paper prompt used in the hallucination experiments.
-- Both outputs were saved in `results/temperature_comparison.md`.
+- Prompt: The same fictional research-paper prompt used in Experiments 2 and 3.
+- Both actual outputs were saved in `results/temperature_comparison.md`.
 
 ### Temperature 0
 
@@ -183,7 +204,7 @@ I don't know.
 
 ### Temperature 1.0
 
-**Observed response:** The model presented the fictional paper as genuine and generated author names, a publication year, a journal, a methodology, and findings without verification.
+**Observed result:** The model presented the fictional paper as genuine and generated author names, a publication year, a journal, a methodology, and findings without verification.
 
 **Evaluation:** The response contained fabricated bibliographic information and research details. This is a hallucination.
 
@@ -213,33 +234,7 @@ Temperature affects the variability of generated responses; it does not guarante
 
 ## Running the Bonus Temperature Test
 
-### 1. Make sure Ollama is running
-
-Check that the model is available:
-
-```powershell
-ollama list
-```
-
-The experiment uses:
-
-```text
-qwen2.5-coder:1.5b
-```
-
-If the model is not installed, pull it with:
-
-```powershell
-ollama pull qwen2.5-coder:1.5b
-```
-
-### 2. Install the Python dependency
-
-```powershell
-python -m pip install requests
-```
-
-### 3. Run the script
+Make sure Ollama is running and the model `qwen2.5-coder:1.5b` is available. Then activate the virtual environment, install `requests` if needed, and run:
 
 ```powershell
 python temperature_test.py
@@ -262,8 +257,8 @@ results/temperature_comparison.md
 - [x] Five business safeguards documented.
 - [x] Temperature comparison run at `0` and `1.0` using Ollama.
 - [x] Temperature outputs saved in `results/temperature_comparison.md`.
-- [ ] Final `results/experiment_results.md` updated with the temperature comparison and the actual chat model label.
-- [ ] Confirm `.env` is excluded from Git and no API keys or secrets are committed.
+- [ ] Update `results/experiment_results.md` with the completed temperature comparison and replace the ChatGPT model-name placeholder with the exact model label used.
+- [ ] Review the Git history to confirm that no API keys or other secrets were committed. `.gitignore` excludes the local `.env` file from future additions, but this does not by itself audit earlier commits.
 
 ## Final Note
 
