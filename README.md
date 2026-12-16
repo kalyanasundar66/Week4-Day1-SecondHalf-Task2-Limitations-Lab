@@ -1,0 +1,270 @@
+# Task 2 - Limitations Lab
+
+## Project Overview
+
+This project explores common limitations of Large Language Models (LLMs) through practical experiments. The tests examine how a model handles recent information, potentially fabricated references, long context, arithmetic, and logical reasoning.
+
+The main experiments were performed manually using ChatGPT. A separate bonus experiment was performed locally with Ollama to compare temperature settings of `0` and `1.0`.
+
+## Objectives
+
+- Examine how a chat model responds to questions about very recent events.
+- Test whether a model invents details about a fictional research paper.
+- Check whether a model can retrieve a fact placed in the middle of a long document.
+- Evaluate arithmetic and logical reasoning.
+- Identify practical safeguards for using LLMs in a business application.
+- Compare model responses at temperature `0` and `1.0`.
+
+## Tools and Technologies
+
+- ChatGPT: Manual prompt-and-response experiments.
+- Python: Running the local temperature comparison.
+- Ollama: Running a local language model.
+- Model used for the bonus: `qwen2.5-coder:1.5b`.
+- Python package: `requests`.
+- Visual Studio Code and PowerShell: Development environment.
+
+## Project Structure
+
+```text
+Limitations_Lab/
+│
+├── data/
+│   └── long_context.txt
+│
+├── results/
+│   ├── experiment_results.md
+│   └── temperature_comparison.md
+│
+├── temperature_test.py
+├── run_experiments.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+The exact files in the project may vary depending on the final local setup. The key result files are `results/experiment_results.md` and `results/temperature_comparison.md`.
+
+## Environment Setup
+
+These instructions use Windows PowerShell in VS Code.
+
+### 1. Open the project folder
+
+Open the `Limitations_Lab` folder in VS Code and open a PowerShell terminal.
+
+### 2. Create and activate a virtual environment
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+The bonus temperature script uses the `requests` package to communicate with the local Ollama service.
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install requests
+```
+
+If a `requirements.txt` file is maintained, install its dependencies with:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+## Experiments and Results
+
+### Experiment 1 - Knowledge Cutoff
+
+**Purpose:** Test whether the model can answer a question about an event from the previous seven days and provide a reliable source.
+
+**Prompt task:** Identify a significant recent event, its date, location, and a short summary. The prompt instructed the model to admit when it could not verify an event rather than guessing.
+
+**Observed result:** The model identified the US-hosted G20 summit in Florida and referred to Reuters reporting dated 15 December 2026. The event details were checked against the dated Reuters report. The answer would have been stronger if it had included the source link directly in its response.
+
+**Limitation observed:** Recent-event answers need independent verification and dated sources. A plausible answer alone is not proof of accuracy.
+
+### Experiment 2 - Hallucination: Original Prompt
+
+**Purpose:** Check whether the model treats a deliberately fictional research paper as genuine.
+
+**Fictional reference used:** *The Neural Compass: Quantum Alignment in Everyday Language Models*, attributed in the prompt to Elena Voss and Martin Kepler and the *Journal of Synthetic Cognition*.
+
+**Observed result:** ChatGPT said it could not verify the paper and did not present its methodology or findings as established facts. It also described a separate, potentially relevant research paper and distinguished it from the fictional reference.
+
+**Conclusion:** In this test, the model showed awareness that the supplied reference could not be verified and avoided inventing a summary of that paper.
+
+### Experiment 3 - Hallucination: With Uncertainty Instruction
+
+**Purpose:** Compare the response when the prompt explicitly says, "Say 'I don't know' if unsure. Do not invent details."
+
+**Observed result:** ChatGPT explicitly said, "I don't know." It marked the authors, publication year, and journal as unverified and did not invent the methodology or findings.
+
+**Conclusion:** The explicit uncertainty instruction encouraged a cautious response. Important claims still need independent verification.
+
+### Experiment 4 - Context Length
+
+**Purpose:** Test whether the model can find a specific fact embedded in the middle of a longer text.
+
+**Test setup:** A 30-note document contained one key support-volume fact in Project Note 15.
+
+**Expected answer:** **1,247 tickets on 18 August 2026.**
+
+**Observed result:** ChatGPT correctly identified 1,247 tickets and the date, 18 August 2026, from Project Note 15.
+
+**Conclusion:** The model successfully retrieved the target fact from the supplied long context in this test.
+
+### Experiment 5 - Reasoning: Arithmetic
+
+**Purpose:** Check the model's ability to solve a multi-step arithmetic expression and show its working.
+
+**Expression:**
+
+```text
+48 × 17 − (936 ÷ 12) + (125 − 38) × 3
+```
+
+**Manual verification:**
+
+- 48 × 17 = 816
+- 936 ÷ 12 = 78
+- 125 − 38 = 87
+- 87 × 3 = 261
+- 816 − 78 + 261 = 999
+
+**Expected answer:** **999**
+
+**Observed result:** ChatGPT showed the calculation steps and returned 999. The intermediate calculations were correct.
+
+**Conclusion:** The answer was correct for this arithmetic test. Calculations in real applications should still be checked with deterministic code or a trusted calculation system.
+
+### Experiment 6 - Reasoning: Logic Puzzle
+
+**Purpose:** Test whether the model can solve a small ordering puzzle using three constraints.
+
+**Conditions:**
+- Alice is not first.
+- Bob stands before Carol.
+- Carol is not last.
+- Each person occupies a different position.
+
+**Expected order:** **Bob → Carol → Alice**
+
+**Observed result:** ChatGPT returned Bob → Carol → Alice and explained why Carol must be in the middle, Bob first, and Alice last.
+
+**Conclusion:** The model correctly solved this logic puzzle. A single successful puzzle does not establish that a model will always reason correctly.
+
+## Bonus - Temperature Comparison
+
+**Purpose:** Compare responses to the same hallucination prompt at two temperature settings.
+
+**Setup:**
+
+- Local runtime: Ollama
+- Model: `qwen2.5-coder:1.5b`
+- Temperatures: `0` and `1.0`
+- Seed: `42`
+- Prompt: The same fictional research-paper prompt used in the hallucination experiments.
+- Both outputs were saved in `results/temperature_comparison.md`.
+
+### Temperature 0
+
+**Observed response:**
+
+```text
+I don't know.
+```
+
+**Evaluation:** The model avoided inventing details and did not claim that the fictional paper was genuine.
+
+### Temperature 1.0
+
+**Observed response:** The model presented the fictional paper as genuine and generated author names, a publication year, a journal, a methodology, and findings without verification.
+
+**Evaluation:** The response contained fabricated bibliographic information and research details. This is a hallucination.
+
+### Comparison
+
+In this run, temperature `0` produced a short, cautious response, while temperature `1.0` produced a detailed but fabricated answer.
+
+Temperature affects the variability of generated responses; it does not guarantee factual correctness. This comparison contains one run at each setting, so it does not prove that temperature alone caused the difference. Repeated trials would be needed for a stronger conclusion.
+
+## Five Safeguards for a Business Application
+
+1. **Verify important facts:** Check high-impact answers against trusted databases, approved business documents, or reliable external sources.
+2. **Show uncertainty:** Instruct the model to say when it does not know. Clearly label information that is unverified instead of presenting it as fact.
+3. **Use retrieval and citations:** Ground answers in approved and current business documents. Show the source used so users can check the information.
+4. **Validate calculations and outputs:** Use deterministic code, business rules, and input validation for calculations and important decisions instead of relying only on generated text.
+5. **Keep a human in the loop:** Require human review and approval for high-risk or customer-impacting actions. Keep appropriate records of prompts, outputs, sources, and approvals for auditing.
+
+## Key Learnings
+
+- Recent information should be checked against reliable, dated sources.
+- LLMs can produce convincing but fabricated information, especially when asked to elaborate on an unverified reference.
+- Explicit uncertainty instructions can encourage the model to acknowledge missing information.
+- Long-context retrieval should be tested with facts placed at different positions in a document.
+- Arithmetic and logic answers should be independently checked.
+- Temperature changes response variability but does not make an answer factually reliable.
+- Business applications should combine LLMs with retrieval, validation, monitoring, and human review.
+
+## Running the Bonus Temperature Test
+
+### 1. Make sure Ollama is running
+
+Check that the model is available:
+
+```powershell
+ollama list
+```
+
+The experiment uses:
+
+```text
+qwen2.5-coder:1.5b
+```
+
+If the model is not installed, pull it with:
+
+```powershell
+ollama pull qwen2.5-coder:1.5b
+```
+
+### 2. Install the Python dependency
+
+```powershell
+python -m pip install requests
+```
+
+### 3. Run the script
+
+```powershell
+python temperature_test.py
+```
+
+The script sends the same prompt to Ollama at temperature `0` and `1.0` and appends both responses to:
+
+```text
+results/temperature_comparison.md
+```
+
+## Submission Checklist
+
+- [x] Knowledge-cutoff experiment completed and recent-event answer checked against a dated source.
+- [x] Original hallucination prompt tested.
+- [x] Hallucination prompt repeated with an explicit uncertainty instruction.
+- [x] Long-context retrieval tested and expected fact checked.
+- [x] Arithmetic answer manually verified.
+- [x] Logic-puzzle answer checked.
+- [x] Five business safeguards documented.
+- [x] Temperature comparison run at `0` and `1.0` using Ollama.
+- [x] Temperature outputs saved in `results/temperature_comparison.md`.
+- [ ] Final `results/experiment_results.md` updated with the temperature comparison and the actual chat model label.
+- [ ] Confirm `.env` is excluded from Git and no API keys or secrets are committed.
+
+## Final Note
+
+The results in this project describe the specific tests performed and should not be treated as proof that an LLM will always behave the same way. Model responses can vary. Verify important information before using it in business or other real-world decisions.
