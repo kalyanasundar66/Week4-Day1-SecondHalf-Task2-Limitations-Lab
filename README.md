@@ -44,7 +44,7 @@ Limitations_Lab/
 └── temperature_test.py
 ```
 
-The local `.env` file and `.venv` directory are excluded from Git through `.gitignore`; they are not part of the intended repository submission.
+The local `.env` file and `.venv` directory are excluded from Git through `.gitignore`. They are not part of the intended repository submission.
 
 ## Environment Setup
 
@@ -63,16 +63,9 @@ python -m venv .venv
 
 ### 3. Install dependencies
 
-Install the project dependencies:
-
 ```powershell
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-```
-
-The bonus temperature script also requires `requests`:
-
-```powershell
 python -m pip install requests
 ```
 
@@ -189,8 +182,8 @@ ollama pull qwen2.5-coder:1.5b
 - Model: `qwen2.5-coder:1.5b`
 - Temperatures: `0` and `1.0`
 - Seed: `42`
-- Prompt: The same fictional research-paper prompt used in Experiments 2 and 3.
-- Both actual outputs were saved in `results/temperature_comparison.md`.
+- Prompt: The same fictional research-paper prompt used in the hallucination experiments.
+- Both actual outputs are saved in `results/temperature_comparison.md`.
 
 ### Temperature 0
 
@@ -234,7 +227,7 @@ Temperature affects the variability of generated responses; it does not guarante
 
 ## Running the Bonus Temperature Test
 
-Make sure Ollama is running and the model `qwen2.5-coder:1.5b` is available. Then activate the virtual environment, install `requests` if needed, and run:
+Make sure Ollama is running and the model `qwen2.5-coder:1.5b` is available. Activate the virtual environment, install `requests` if needed, and run:
 
 ```powershell
 python temperature_test.py
@@ -257,7 +250,7 @@ results/temperature_comparison.md
 - [x] Five business safeguards documented.
 - [x] Temperature comparison run at `0` and `1.0` using Ollama.
 - [x] Temperature outputs saved in `results/temperature_comparison.md`.
-- [ ] Update `results/experiment_results.md` with the completed temperature comparison and replace the ChatGPT model-name placeholder with the exact model label used.
+- [ ] Update `results/experiment_results.md`: replace the outdated "Not completed" bonus note with the completed Ollama comparison, and replace the ChatGPT model-name placeholder with `ChatGPT (exact model label not recorded)`.
 - [ ] Review the Git history to confirm that no API keys or other secrets were committed. `.gitignore` excludes the local `.env` file from future additions, but this does not by itself audit earlier commits.
 
 ## Final Note
